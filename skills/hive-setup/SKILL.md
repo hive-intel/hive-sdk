@@ -7,7 +7,7 @@ metadata:
   package: "@hiveintelligence/agent-skills"
   category: "setup"
   requires_network: "true"
-version: 1.20.6
+version: 1.21.0
 ---
 
 # Hive setup
@@ -33,7 +33,7 @@ below.
 ## One command for every client on this machine
 
 ```bash
-npx -y -p hive-intelligence@1.20.6 hive init --all --skip-verify
+npx -y -p hive-intelligence@1.21.0 hive init --all --skip-verify
 ```
 
 This changes the machine in three ways: it adds Hive to the config of every AI
@@ -80,10 +80,10 @@ when it detects no browser.
 
 ## Verify
 
-Ask the connected client: "What Hive tools do you have?" It should list nine
+Ask the connected client: "What Hive tools do you have?" It should list eight
 tools (`find_token`, `get_token_price`, `check_token_safety`,
 `research_token`, `analyze_wallet`, `market_positioning`, `market_overview`,
-`defi_yields`, `prediction_markets`). Then ask "Is PEPE on Ethereum safe to
+`prediction_markets`). Then ask "Is PEPE on Ethereum safe to
 buy, and what is it worth?" The answer should name GoPlus and CoinGecko with
 fetch times. From a shell:
 
@@ -120,7 +120,7 @@ the version it was installed with; to upgrade, install the newer version by its
 number from the Hive changelog (https://docs.hiveintelligence.xyz/reference/changelog):
 
 ```bash
-npm install -g hive-intelligence@1.20.6
+npm install -g hive-intelligence@1.21.0
 ```
 
 Never write `npx hive-mcp`: that npm name belongs to an unrelated package.

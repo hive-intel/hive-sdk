@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "purpose": "Public source-of-truth fixture for marketplace review preparation. This is not an OpenAI or Cursor platform manifest.",
   "name": "Hive Intelligence",
-  "version": "1.20.6",
+  "version": "1.21.0",
   "submissionType": "mcp-plus-skills",
   "publicRepository": "https://github.com/hive-intel/hive-sdk",
   "mcp": {
@@ -13,7 +13,7 @@
   },
   "listing": {
     "shortDescription": "Live crypto data for agents, with cited sources.",
-    "longDescription": "Connect ChatGPT and Codex to Hive's hosted MCP server: nine tools that each answer one research job (find a token, price, token safety, token research, wallets, derivatives positioning, the market overview, DeFi yields and prediction markets). Every section of an answer names its provider, fetch time and runtime status.",
+    "longDescription": "Connect ChatGPT and Codex to Hive's hosted MCP server: eight tools that each answer one research job (find a token, price, token safety, token research, wallets, derivatives positioning, the market overview and prediction markets). Every section of an answer names its provider, fetch time and runtime status.",
     "category": "Finance",
     "logo": "assets/logo.svg",
     "website": "https://www.hiveintelligence.xyz",

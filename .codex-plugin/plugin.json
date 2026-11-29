@@ -1,7 +1,7 @@
 {
   "name": "hive-sdk",
-  "version": "1.20.6",
-  "description": "Live crypto data for AI agents: nine tools for token search, prices, token safety, token research, wallets, derivatives positioning, the market overview, DeFi yields and prediction markets, each answer citing its sources.",
+  "version": "1.21.0",
+  "description": "Live crypto data for AI agents: eight tools for token search, prices, token safety, token research, wallets, derivatives positioning, the market overview and prediction markets, each answer citing its sources.",
   "author": {
     "name": "Hive Intelligence",
     "email": "support@hiveintelligence.xyz",
@@ -25,7 +25,7 @@
   "interface": {
     "displayName": "Hive Intelligence",
     "shortDescription": "Live crypto data for agents, with cited sources.",
-    "longDescription": "Connect ChatGPT and Codex to Hive's hosted MCP server: nine tools that each answer one research job (find a token, price, token safety, token research, wallets, derivatives positioning, the market overview, DeFi yields and prediction markets). Every section of an answer names its provider, fetch time and runtime status.",
+    "longDescription": "Connect ChatGPT and Codex to Hive's hosted MCP server: eight tools that each answer one research job (find a token, price, token safety, token research, wallets, derivatives positioning, the market overview and prediction markets). Every section of an answer names its provider, fetch time and runtime status.",
     "developerName": "Hive Intelligence",
     "category": "Finance",
     "capabilities": [
