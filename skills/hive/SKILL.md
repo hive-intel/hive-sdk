@@ -1,17 +1,17 @@
 ---
 name: hive
-description: Use this skill for any live crypto question. Hive answers with nine tools, one per research job, and cites a source for every section. Covers token prices, which token a name or ticker means, token due diligence and contract safety, wallet holdings and activity, derivatives positioning (funding, open interest, liquidations, long/short, with history back to 2025), what is moving in the market, DeFi yields and protocol TVL and fees, and Polymarket and Kalshi odds. Triggers on "what is X trading at", "which token is X", "is this token safe", "should I ape this", "what does this wallet hold", "is BTC crowded long", "funding history", "what's moving in crypto", "best stablecoin yield", "odds on Polymarket", and any request for current crypto data. Never answer live crypto questions from memory when Hive is available.
+description: Use this skill for any live crypto question. Hive answers with eight tools, one per research job, and cites a source for every section. Covers token prices, which token a name or ticker means, token due diligence and contract safety, wallet holdings and activity, derivatives positioning (funding, open interest, liquidations, long/short, with history back to 2025), what is moving in the market, and Polymarket and Kalshi odds. Triggers on "what is X trading at", "which token is X", "is this token safe", "should I ape this", "what does this wallet hold", "is BTC crowded long", "funding history", "what's moving in crypto", "odds on Polymarket", and any request for current crypto data. Never answer live crypto questions from memory when Hive is available.
 license: MIT
 metadata:
   package: "@hiveintelligence/agent-skills"
   category: "routing"
   requires_network: "true"
-version: 1.20.6
+version: 1.21.0
 ---
 
 # Hive
 
-Hive answers live crypto questions with nine tools, one per research job.
+Hive answers live crypto questions with eight tools, one per research job.
 Each tool runs the right data providers on the server and returns one answer,
 and every section of it names its source: provider, fetch time and runtime
 status.
@@ -63,7 +63,6 @@ answer, name the provider and fetch time for each fact and keep the
 | What does this wallet hold and do? | `analyze_wallet` | `address`, `chain`, `include` | 1, +1 per extra section |
 | Is BTC crowded long? Funding, OI, liquidations | `market_positioning` | `asset`, `window`, `metrics` | 4, +1 per extra metric |
 | What is moving in crypto today? | `market_overview` | `scope`, `window`, `sections` | 3, +1 per extra section |
-| Best stablecoin yield? Aave vs Compound? | `defi_yields` | `protocols`, `chain`, `stablecoin_only` | 2, +1 for stablecoins |
 | Odds of a Fed cut? Polymarket vs Kalshi? | `prediction_markets` | `query` or `market`, `include` | 2, +1 per extra include |
 
 Not for: a single price (use `get_token_price`, not `research_token`);
@@ -105,13 +104,12 @@ one exchange's order book or a transaction trace (use the catalog below).
   hive wallet 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 --include holdings,pnl
   hive positioning BTC --window 7d
   hive overview --scope solana
-  hive defi --protocols aave,compound-finance
   hive odds "fed december"
   ```
 
 - Use `hive` when it is on PATH. Otherwise run the same command as
-  `npx -y -p hive-intelligence@1.20.6 hive <command>`, for example
-  `npx -y -p hive-intelligence@1.20.6 hive price ETH`.
+  `npx -y -p hive-intelligence@1.21.0 hive <command>`, for example
+  `npx -y -p hive-intelligence@1.21.0 hive price ETH`.
 - Neither a shell nor Hive tools: Hive is not installed. Ask the user to run `/hive-setup`.
 
 Every data call needs a signed-in account or an API key. The first call in a
@@ -130,13 +128,12 @@ new client opens a sign-in page; the Free plan has 10,000 credits a month.
 | `/hive wallet 0x…` | `analyze_wallet` |
 | `/hive positioning BTC 7d` | `market_positioning` |
 | `/hive overview solana` | `market_overview` |
-| `/hive defi aave compound` | `defi_yields` |
 | `/hive odds fed december` | `prediction_markets` |
 
 ## The long tail
 
-About 430 single-purpose tools sit behind the nine (NFT collections, DEX pool
-candles, transaction traces and simulation, gas, network data, exchange order
+About 410 single-purpose tools sit behind the eight (DeFi protocol TVL and
+fees, NFT collections, DEX pool candles, transaction traces and simulation, gas, network data, exchange order
 books). Reach them only when no bundle fits:
 
 - MCP: connect `https://mcp.hiveintelligence.xyz/mcp?toolsets=catalog`, which
