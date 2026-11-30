@@ -6,7 +6,7 @@ metadata:
   package: "@hiveintelligence/agent-skills"
   category: "routing"
   requires_network: "true"
-version: 1.21.0
+version: 1.22.0
 ---
 
 # Hive
@@ -74,11 +74,17 @@ one exchange's order book or a transaction trace (use the catalog below).
 - **research_token** reports a native coin (BTC, ETH, SOL) with liquidity,
   holders and safety marked `not_applicable`, not failed. A 0x address with
   no chain is read as Ethereum; pass `chain` for anything else.
+- **analyze_wallet** with `perps` returns the main Hyperliquid account and,
+  under `builder_venues`, each builder venue (trade.xyz is `xyz`) where the
+  wallet holds a position.
 - **analyze_wallet** reads a base58 address as Solana. Perps, predictions,
   NFTs, risk and approvals are EVM-only and come back `not_applicable` for
   Solana. Names such as ENS are not resolved.
 - **market_positioning**: funding rates are raw fractions per funding
   interval, and intervals differ by venue, so compare after converting.
+  It also takes tokenized stock and index perps (`NVDA`, `XYZ100`): the
+  `onchain_venues` section gives funding, mark price and open interest on
+  Hyperliquid builder venues such as trade.xyz, Lighter and Extended.
   `window` "now" gives the latest values and the last 24 hours of
   liquidations; "24h", "7d", "30d" or a start date reads the Hive Archive.
   Liquidation totals marked `is_lower_bound` are floors: that venue's feed
@@ -108,8 +114,8 @@ one exchange's order book or a transaction trace (use the catalog below).
   ```
 
 - Use `hive` when it is on PATH. Otherwise run the same command as
-  `npx -y -p hive-intelligence@1.21.0 hive <command>`, for example
-  `npx -y -p hive-intelligence@1.21.0 hive price ETH`.
+  `npx -y -p hive-intelligence@1.22.0 hive <command>`, for example
+  `npx -y -p hive-intelligence@1.22.0 hive price ETH`.
 - Neither a shell nor Hive tools: Hive is not installed. Ask the user to run `/hive-setup`.
 
 Every data call needs a signed-in account or an API key. The first call in a
