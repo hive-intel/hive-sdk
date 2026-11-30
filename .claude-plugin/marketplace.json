@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Live crypto market data for AI agents: evidence-backed answers with sources, freshness, and a runtime receipt on every call.",
-    "version": "1.22.0"
+    "version": "1.22.1"
   },
   "plugins": [
     {
       "name": "hive",
       "source": "./",
       "description": "Live crypto data for AI agents: eight tools for token search, prices, token safety, token research, wallets, derivatives positioning, the market overview and prediction markets, each answer citing its sources. Bundles the hosted Hive MCP server with the hive and hive-setup skills.",
-      "version": "1.22.0",
+      "version": "1.22.1",
       "author": {
         "name": "Hive Intelligence",
         "url": "https://www.hiveintelligence.xyz",
