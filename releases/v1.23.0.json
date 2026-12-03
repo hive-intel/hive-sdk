@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "package": "hive-intelligence",
+  "version": "1.23.0",
+  "tarball": "hive-intelligence-1.23.0.tgz",
+  "sha256": "12b91b0a7f0235d2d1ace9e88b5d4fdb52ffdd2536b3fddfb66e463453ca52aa",
+  "buildSha": "2c1d31a5337ad3697e7f479f482fdeed2bac221c",
+  "imageDigest": "sha256:a8da31891c175fec7799ac038aa16cfd45976d8638ca7c5a40c313b6e1b52351",
+  "deployedUrl": "https://mcp.hiveintelligence.xyz"
+}

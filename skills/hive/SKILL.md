@@ -6,7 +6,7 @@ metadata:
   package: "@hiveintelligence/agent-skills"
   category: "routing"
   requires_network: "true"
-version: 1.22.1
+version: 1.23.0
 ---
 
 # Hive
@@ -74,17 +74,25 @@ one exchange's order book or a transaction trace (use the catalog below).
 - **research_token** reports a native coin (BTC, ETH, SOL) with liquidity,
   holders and safety marked `not_applicable`, not failed. A 0x address with
   no chain is read as Ethereum; pass `chain` for anything else.
-- **analyze_wallet** with `perps` returns the main Hyperliquid account and,
-  under `builder_venues`, each builder venue (trade.xyz is `xyz`) where the
-  wallet holds a position.
-- **analyze_wallet** reads a base58 address as Solana. Perps, predictions,
+- **analyze_wallet** with `perps` is a Hyperliquid trader's account: every
+  position with its liquidation price and `liquidation_distance_percent`,
+  open orders (stops first) and spot balances, on the main venue
+  (`hyperliquid`) and builder venues (`hyperliquid:xyz` is trade.xyz). Add
+  `perp_history` for PnL by day, week and month, recent fills, funding paid
+  and the fills where the account was liquidated. `not_read` names anything
+  that could not be read; never report it as empty.
+- **analyze_wallet** reads a base58 address as Solana. Perps, perp history, predictions,
   NFTs, risk and approvals are EVM-only and come back `not_applicable` for
   Solana. Names such as ENS are not resolved.
 - **market_positioning**: funding rates are raw fractions per funding
   interval, and intervals differ by venue, so compare after converting.
   It also takes tokenized stock and index perps (`NVDA`, `XYZ100`): the
   `onchain_venues` section gives funding, mark price and open interest on
-  Hyperliquid builder venues such as trade.xyz, Lighter and Extended.
+  Hyperliquid itself, its builder venues such as trade.xyz, Lighter and
+  Extended. Market-wide liquidations cover Binance, Bybit and OKX, not
+  Hyperliquid.
+- **market_overview** with `sections: ["perps"]` screens Hyperliquid: top
+  volume and open interest, gainers, losers and funding extremes.
   `window` "now" gives the latest values and the last 24 hours of
   liquidations; "24h", "7d", "30d" or a start date reads the Hive Archive.
   Liquidation totals marked `is_lower_bound` are floors: that venue's feed
@@ -107,15 +115,15 @@ one exchange's order book or a transaction trace (use the catalog below).
   hive price ETH
   hive safety 0x6982508145454ce325ddbe47a25d4ec3d2311933 --chain eth
   hive research-token PEPE
-  hive wallet 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 --include holdings,pnl
+  hive wallet 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 --include holdings,activity
   hive positioning BTC --window 7d
   hive overview --scope solana
   hive odds "fed december"
   ```
 
 - Use `hive` when it is on PATH. Otherwise run the same command as
-  `npx -y -p hive-intelligence@1.22.1 hive <command>`, for example
-  `npx -y -p hive-intelligence@1.22.1 hive price ETH`.
+  `npx -y -p hive-intelligence@1.23.0 hive <command>`, for example
+  `npx -y -p hive-intelligence@1.23.0 hive price ETH`.
 - Neither a shell nor Hive tools: Hive is not installed. Ask the user to run `/hive-setup`.
 
 Every data call needs a signed-in account or an API key. The first call in a
