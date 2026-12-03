@@ -155,7 +155,7 @@ hosted MCP and uses the key saved by `hive auth login` (keyless without one):
   "mcpServers": {
     "hive-local": {
       "command": "npx",
-      "args": ["-y", "-p", "hive-intelligence@1.22.1", "hive"]
+      "args": ["-y", "-p", "hive-intelligence@1.23.0", "hive"]
     }
   }
 }
